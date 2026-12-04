@@ -1,0 +1,34 @@
+apiVersion: pockets.dev/v1alpha2
+kind: Pocket
+metadata:
+  id: jellyfin
+  name: "Jellyfin"
+  version: "0.1.0"
+  description: Stream your movies, TV shows, and music with Jellyfin.
+compatibility:
+  architectures: [arm64, amd64]
+  runtimePreference: docker
+compose:
+  file: compose.yaml
+  entrypoint:
+    service: jellyfin
+    port: 8096
+    healthcheck: /health
+  volumeBindings:
+    config:
+      type: managed
+      backupPolicy: auto
+    cache:
+      type: managed
+      backupPolicy: exclude
+  externalFolderBindings:
+    media:
+      service: jellyfin
+      mountTarget: /media
+      description: Media library folder Jellyfin can read as UID and GID 1000.
+      access: read-only
+      required: false
+runtimeVariables:
+  - name: JELLYFIN_PublishedServerUrl
+    kind: plain
+    purpose: Override the server URL advertised to clients using Jellyfin discovery.
