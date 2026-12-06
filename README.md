@@ -1,6 +1,6 @@
 # Jellyfin for Pockets
 
-Stream your movies, TV shows, and music from a self-hosted Jellyfin server. This Compose Pocket uses the official Jellyfin 12.4 container image on ARM64 and AMD64.
+Stream your movies, TV shows, and music from a self-hosted Jellyfin server with [Pockets](https://github.com/runpockets/pockets). This Compose Pocket uses the official Jellyfin 12.4 container image on ARM64 and AMD64.
 
 ## Set up Jellyfin
 
