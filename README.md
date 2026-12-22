@@ -2,6 +2,10 @@
 
 Stream your movies, TV shows, and music from a self-hosted Jellyfin server with [Pockets](https://github.com/runpockets/pockets). This Compose Pocket uses the official Jellyfin 12.4 container image on ARM64 and AMD64.
 
+## Pocket and server versions
+
+The Pocket has its own release number so packaging fixes can ship independently of Jellyfin. Pocket v1.0.0 runs Jellyfin 12.4. If you previously saw 12.4 as the Pocket version, the change to 1.0.0 leaves the server image and your library configuration unchanged.
+
 ## Set up Jellyfin
 
 1. In a version of Pockets that supports Compose Pockets, choose **New pocket → GitHub** and enter this repository's URL. Choose **Build & start**.
